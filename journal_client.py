@@ -306,9 +306,11 @@ class JournalClient:
         today_dt = datetime.now(MSK_TZ).date()
 
         # Ряд 2: Навигация между неделями (передаем понедельник целевой недели) и возврат на Сегодня
+        refresh_date = selected_date if selected_date is not None else today_dt
         row_nav = [
             {"text": "◀️ Неделя", "callback_data": f"week:{prev_week.strftime('%Y-%m-%d')}"},
             {"text": "🎯 Сегодня", "callback_data": f"sched:{today_dt.strftime('%Y-%m-%d')}"},
+            {"text": "🔄 Обновить", "callback_data": f"sched:{refresh_date.strftime('%Y-%m-%d')}"},
             {"text": "Неделя ▶️", "callback_data": f"week:{next_week.strftime('%Y-%m-%d')}"},
         ]
 
