@@ -234,10 +234,13 @@ class JournalClient:
 
         header = f"📅 <b>{weekday_name.upper()}, {target_date.day} {month_name.upper()}</b>"
 
+        note = "\n\n🔄 <i>Повторное нажатие на день недели обновляет расписание</i>"
+
         if not lessons:
             return (
                 f"{header}\n\n"
                 "<blockquote>ℹ️ <b>Пары ещё не выставлены</b></blockquote>"
+                f"{note}"
             )
 
         lines = []
@@ -269,7 +272,7 @@ class JournalClient:
         time_span = f" (с {first_time} до {last_time})" if first_time and last_time else ""
         summary = f"\n\n📊 <i>Всего пар: {len(lessons)}{time_span}</i>"
 
-        return f"{header}\n\n<blockquote>{content}</blockquote>{summary}"
+        return f"{header}\n\n<blockquote>{content}</blockquote>{summary}{note}"
 
     @staticmethod
     def format_week_overview(start_week: date) -> str:
@@ -306,11 +309,9 @@ class JournalClient:
         today_dt = datetime.now(MSK_TZ).date()
 
         # Ряд 2: Навигация между неделями (передаем понедельник целевой недели) и возврат на Сегодня
-        refresh_date = selected_date if selected_date is not None else today_dt
         row_nav = [
             {"text": "◀️ Неделя", "callback_data": f"week:{prev_week.strftime('%Y-%m-%d')}"},
             {"text": "🎯 Сегодня", "callback_data": f"sched:{today_dt.strftime('%Y-%m-%d')}"},
-            {"text": "🔄 Обновить", "callback_data": f"sched:{refresh_date.strftime('%Y-%m-%d')}"},
             {"text": "Неделя ▶️", "callback_data": f"week:{next_week.strftime('%Y-%m-%d')}"},
         ]
 
